@@ -1,0 +1,17 @@
+{
+  "name": "kraki-sirun",
+  "version": "1.0.0",
+  "description": "ԿՐԱԿՈՑԻ ՍԻՐՈՒՆ — 3Դ օնլայն շուտեր (Three.js + WebSocket)",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node server/smoke-test.js", "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

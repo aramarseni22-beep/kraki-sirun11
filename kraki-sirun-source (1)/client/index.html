@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ԿՐԱԿՈՑԻ ՍԻՐՈՒՆ</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/addons/" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="crosshair"></div><div id="hitmarker"></div><div id="dmgFlash"></div><div id="dmgArrow"></div>
+  <div id="topInfo"><b id="fps">0</b> FPS · <span id="ping">— ms</span> · <span id="online">0</span> <span data-i18n="players"></span></div>
+  <div id="roundBar"><div id="rdLabel"></div><div id="rdTime">0:00</div><div id="rdMap"></div></div>
+  <div id="roundOverlay" hidden><h2 id="roTitle"></h2><p id="roText"></p><table id="roBoard"></table><p id="roNext"></p></div>
+  <div id="killfeed"></div>
+  <div id="chat"><div id="chatLog"></div><input id="chatInput" maxlength="140" data-i18n-ph="chatPh" hidden></div>
+  <div id="bars">
+    <div class="bar hp"><i id="hpFill"></i><b id="hpText">100</b></div>
+    <div class="bar armor"><i id="armorFill"></i><b id="armorText">0</b></div>
+  </div>
+  <div id="abilities"></div>
+  <div id="ammoBox"><div id="weaponName">Ատրճանակ</div><div id="ammo">12</div><div id="weaponList"></div></div>
+  <div id="bombs">💣 <span id="bombsVal">2</span> <small>[G]</small></div>
+  <div id="coins">🪙 <span id="coinsVal">0</span> <small>[B] <span data-i18n="shop"></span></small></div>
+  <div id="deathScreen" hidden><h2><span data-i18n="died"></span> 💀</h2><p><span data-i18n="respawnIn"></span> <span id="respawnT">3</span> <span data-i18n="sec"></span></p></div>
+  <table id="scoreboard" hidden></table>
+  <div id="shop" hidden><h2 data-i18n="shop"></h2><div id="shopItems"></div><p id="shopMsg"></p><small>[B] / Esc — <span data-i18n="close"></span></small></div>
+  <div id="pause" hidden data-i18n="clickToResume"></div>
+</div>
+
+<div id="menu">
+  <div class="card">
+    <h1>ԿՐԱԿՈՑԻ<br>ՍԻՐՈՒՆ</h1>
+    <p class="sub" data-i18n="sub"></p>
+    <input id="nameInput" maxlength="16" data-i18n-ph="name" autocomplete="off">
+    <button id="playBtn" data-i18n="play"></button>
+    <div class="opts">
+      <label>🌐 <span data-i18n="language"></span> <select id="langSel"></select></label>
+      <label>⚙️ <span data-i18n="graphics"></span> <select id="qualSel"></select></label>
+    </div>
+    <p id="menuErr"></p>
+    <ul class="help" id="helpList"></ul>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+<footer id="credits">Sounds: Kenney (CC0) · three.js (MIT)</footer>
+</body>
+</html>

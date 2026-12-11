@@ -1,0 +1,76 @@
+:root { --pink:#ff8a2a; --cyan:#4cc9f0; --ink:#10243a; --glass:rgba(16,36,58,.62); }
+* { box-sizing: border-box; }
+html,body { margin:0; height:100%; overflow:hidden; background:#10243a; color:#fff; font-family:'Noto Sans Armenian',system-ui,sans-serif; user-select:none; }
+canvas#view { position:fixed; inset:0; width:100%; height:100%; display:block; }
+[hidden] { display:none !important; }
+
+#menu { position:fixed; inset:0; display:grid; place-items:center; background:radial-gradient(circle at 50% 30%, #6fb6ff, #10243aee); z-index:10; }
+.card { width:min(560px,92vw); padding:32px; border-radius:24px; background:var(--glass); backdrop-filter:blur(12px); text-align:center; box-shadow:0 0 60px #ff8a2a55; }
+h1 { margin:0; font-size:clamp(34px,7vw,56px); line-height:1.05; background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sub { opacity:.8; margin:10px 0 20px; }
+#nameInput { width:100%; padding:14px; font-size:18px; border-radius:14px; border:2px solid var(--pink); background:#0004; color:#fff; text-align:center; outline:none; user-select:text; }
+#playBtn { margin-top:14px; width:100%; padding:14px; font-size:20px; font-weight:800; border:0; border-radius:14px; cursor:pointer; color:var(--ink); background:linear-gradient(90deg,var(--pink),var(--cyan)); }
+#playBtn:hover { filter:brightness(1.1); }
+#menuErr { color:#ff9a9a; min-height:1.2em; }
+.help { list-style:none; padding:0; margin:14px 0 0; font-size:13px; opacity:.85; text-align:left; line-height:1.7; }
+.help b { color:var(--cyan); }
+
+#crosshair { position:fixed; left:50%; top:50%; width:8px; height:8px; margin:-4px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px #000a; }
+#hitmarker { position:fixed; left:50%; top:50%; width:28px; height:28px; margin:-14px; opacity:0; transition:opacity .15s; background:
+  linear-gradient(45deg,transparent 45%,#fff 45% 55%,transparent 55%), linear-gradient(-45deg,transparent 45%,#fff 45% 55%,transparent 55%); }
+#hitmarker.on { opacity:1; transition:none; } #hitmarker.head { filter:drop-shadow(0 0 4px red) sepia(1) saturate(8); }
+#dmgFlash { position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .4s; box-shadow:inset 0 0 160px 40px #ff2d55; }
+#dmgFlash.on { opacity:.9; transition:none; }
+#dmgArrow { position:fixed; left:50%; top:50%; width:0; height:0; opacity:0; transition:opacity .6s; }
+#dmgArrow::after { content:''; position:absolute; left:-14px; top:-150px; border:14px solid transparent; border-bottom:26px solid #ff2d55; }
+#dmgArrow.on { opacity:1; transition:none; }
+
+#topInfo { position:fixed; right:14px; top:10px; font-size:13px; opacity:.8; }
+#killfeed { position:fixed; right:14px; top:36px; display:flex; flex-direction:column; align-items:flex-end; gap:4px; font-size:14px; }
+#killfeed div { background:var(--glass); padding:4px 10px; border-radius:10px; }
+#chat { position:fixed; left:14px; bottom:150px; width:min(420px,80vw); font-size:14px; }
+#chatLog div { background:#0004; padding:2px 8px; margin-top:2px; border-radius:6px; }
+#chatLog .sys { color:var(--cyan); } #chatLog b { color:var(--pink); }
+#chatInput { width:100%; margin-top:4px; padding:8px; border-radius:8px; border:1px solid var(--pink); background:#000a; color:#fff; user-select:text; outline:none; }
+
+#bars { position:fixed; left:14px; bottom:14px; width:260px; }
+.bar { position:relative; height:22px; margin-top:6px; border-radius:11px; background:#0006; overflow:hidden; }
+.bar i { position:absolute; inset:0 auto 0 0; width:100%; transition:width .15s; }
+.bar.hp i { background:linear-gradient(90deg,#ff6b3d,#ffb36b); } .bar.armor i { background:linear-gradient(90deg,#4cc9f0,#a0e7ff); width:0; }
+.bar b { position:absolute; left:10px; top:2px; font-size:13px; text-shadow:0 1px 2px #000; }
+#abilities { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); display:flex; gap:10px; }
+.ab { position:relative; width:64px; height:64px; border-radius:16px; background:var(--glass); overflow:hidden; text-align:center; font-size:11px; padding-top:6px; border:2px solid #fff3; }
+.ab b { display:block; font-size:20px; color:var(--cyan); } .ab .cd { position:absolute; inset:auto 0 0 0; height:0; background:#000a; }
+.ab .t { position:absolute; inset:22px 0 0 0; font-size:20px; font-weight:800; line-height:36px; text-shadow:0 1px 3px #000; }
+.ab.ready { border-color:var(--pink); box-shadow:0 0 14px #ff8a2aaa; }
+#ammoBox { position:fixed; right:18px; bottom:14px; text-align:right; }
+#ammo { font-size:48px; font-weight:900; line-height:1; } #weaponName { opacity:.85; }
+#weaponList { font-size:13px; opacity:.9; } #weaponList .cur { color:var(--pink); font-weight:800; }
+#coins { position:fixed; right:18px; bottom:110px; font-size:22px; font-weight:800; color:#ffe066; text-shadow:0 1px 4px #000; }
+#coins small { font-size:12px; color:#fff; opacity:.7; }
+
+#deathScreen { position:fixed; inset:0; display:grid; place-content:center; text-align:center; background:#10243a55; }
+#scoreboard { position:fixed; left:50%; top:90px; transform:translateX(-50%); min-width:min(520px,90vw); border-collapse:collapse; background:var(--glass); border-radius:14px; overflow:hidden; backdrop-filter:blur(8px); }
+#scoreboard th,#scoreboard td { padding:6px 14px; text-align:left; } #scoreboard th { background:#0004; } #scoreboard .me { color:var(--pink); font-weight:800; }
+#shop { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(440px,92vw); padding:22px; border-radius:20px; background:var(--glass); backdrop-filter:blur(12px); box-shadow:0 0 50px #4cc9f055; }
+#shop h2 { margin:0 0 12px; } #shopItems button { display:flex; justify-content:space-between; width:100%; margin-top:8px; padding:10px 14px; font-size:15px; border-radius:12px; border:1px solid #fff3; background:#fff1; color:#fff; cursor:pointer; }
+#shopItems button:hover { background:#ff8a2a44; } #shopItems button:disabled { opacity:.4; cursor:not-allowed; } #shopMsg { min-height:1.2em; color:var(--cyan); }
+#pause { position:fixed; inset:0; display:grid; place-items:center; background:#10243a88; font-size:24px; cursor:pointer; }
+
+.opts { display:flex; gap:10px; margin-top:12px; } .opts label { flex:1; font-size:13px; text-align:left; opacity:.9; }
+.opts select { width:100%; margin-top:4px; padding:8px; border-radius:10px; border:1px solid #fff4; background:#0006; color:#fff; }
+#shop h2 { text-transform:uppercase; } #fps { color:#7bd05a; }
+
+#bombs { position:fixed; right:18px; bottom:140px; font-size:22px; font-weight:800; text-shadow:0 1px 4px #000; } #bombs small { font-size:12px; opacity:.7; }
+#credits { position:fixed; left:50%; bottom:6px; transform:translateX(-50%); font-size:11px; opacity:.55; z-index:11; pointer-events:none; }
+#hud::before { content:''; position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 55%, rgba(10,25,45,.45) 100%); }
+
+#roundBar { position:fixed; left:50%; top:8px; transform:translateX(-50%); text-align:center; background:var(--glass); padding:6px 22px; border-radius:14px; backdrop-filter:blur(6px); min-width:200px; }
+#rdLabel { font-size:12px; opacity:.85; text-transform:uppercase; letter-spacing:.08em; } #rdTime { font-size:28px; font-weight:900; line-height:1.05; } #rdTime.low { color:#ff6b6b; } #rdMap { font-size:12px; color:var(--cyan); }
+#roundOverlay { position:fixed; left:50%; top:22%; transform:translateX(-50%); min-width:min(460px,90vw); text-align:center; background:var(--glass); padding:20px 26px; border-radius:20px; backdrop-filter:blur(10px); box-shadow:0 0 50px #ff8a2a44; }
+#roundOverlay h2 { margin:0 0 6px; font-size:32px; background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#roBoard { width:100%; margin:10px 0; border-collapse:collapse; text-align:left; } #roBoard td { padding:3px 10px; } #roBoard tr:first-child td { color:#ffd36e; font-weight:800; }
+#roNext { opacity:.85; margin:0; }
+#shopItems h3 { margin:14px 0 2px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan); }
+#shop { max-height:88vh; overflow:auto; width:min(520px,94vw); }
+#shopItems button em { font-style:normal; opacity:.7; margin-left:8px; font-size:12px; }
